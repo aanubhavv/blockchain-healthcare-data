@@ -1,0 +1,140 @@
+╔═══════════════════════════════════════════════════════════════╗
+║           HEALTHCARE DAPP - QUICK REFERENCE                   ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📦 PROJECT: Healthcare Registry DApp with Hardhat 3 + Next.js
+🏥 PURPOSE: Register Patients & Doctors on Blockchain
+🔗 TECH: Solidity, Hardhat 3, Next.js 14, Wagmi, MetaMask
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 QUICK START (3 Terminals)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌─ Terminal 1: Hardhat Node ─────────────────────────────────┐
+│ npm install                                                 │
+│ npx hardhat compile                                         │
+│ npx hardhat test                                            │
+│ npx hardhat node                    ← KEEP RUNNING         │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ Terminal 2: Deploy Contract ──────────────────────────────┐
+│ npx hardhat ignition deploy \                               │
+│   ignition/modules/HealthcareRegistry.ts \                  │
+│   --network hardhatMainnet                                  │
+│                                                             │
+│ ⚠️  COPY CONTRACT ADDRESS TO:                              │
+│     frontend/src/config/contract.ts                        │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ Terminal 3: Frontend ─────────────────────────────────────┐
+│ cd frontend                                                 │
+│ npm install                                                 │
+│ npm run dev                         ← Open localhost:3000  │
+└─────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🦊 METAMASK SETUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Network Name:     Hardhat Local
+RPC URL:          http://127.0.0.1:8545
+Chain ID:         31337
+Currency Symbol:  ETH
+
+Import Account:   Use private key from Terminal 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📁 KEY FILES TO EDIT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📄 frontend/src/config/contract.ts
+   → Update HEALTHCARE_REGISTRY_ADDRESS after deployment
+
+📄 contracts/HealthcareRegistry.sol
+   → Smart contract (add features here)
+
+📄 frontend/src/app/page.tsx
+   → Main UI page
+
+📄 frontend/src/components/
+   → AddPatient.tsx, AddDoctor.tsx, ConnectWallet.tsx
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛠️ USEFUL COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+npx hardhat compile              ← Compile contracts
+npx hardhat test                 ← Run tests
+npx hardhat clean                ← Clean build artifacts
+npx hardhat node                 ← Start local blockchain
+npx hardhat console              ← Interactive console
+
+cd frontend && npm run dev       ← Start frontend
+cd frontend && npm run build     ← Build for production
+cd frontend && npm run lint      ← Lint code
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 CONTRACT FUNCTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WRITE:
+• addPatient(name, age, medicalHistory)
+• addDoctor(name, specialization, licenseNumber)
+
+READ:
+• getPatient(address) → patient details
+• getDoctor(address) → doctor details
+• getAllPatients() → address[]
+• getAllDoctors() → address[]
+• isPatient(address) → bool
+• isDoctor(address) → bool
+• patientCount() → uint256
+• doctorCount() → uint256
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🐛 TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ Cannot connect
+   ✅ Check Hardhat node is running (Terminal 1)
+
+❌ Contract not found
+   ✅ Update address in frontend/src/config/contract.ts
+
+❌ Nonce too high
+   ✅ MetaMask → Settings → Advanced → Clear activity
+
+❌ Already registered
+   ✅ Use a different MetaMask account
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔗 URLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Frontend:         http://localhost:3000
+Hardhat Node:     http://127.0.0.1:8545
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+README.md          ← Full documentation
+COMPLETE-GUIDE.md  ← Step-by-step walkthrough
+SETUP.md           ← Quick setup reference
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✨ WORKFLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Start Hardhat node (Terminal 1)
+2. Deploy contract (Terminal 2)
+3. Update contract address in frontend
+4. Start frontend (Terminal 3)
+5. Setup MetaMask (one time)
+6. Connect wallet in browser
+7. Register patients/doctors
+8. Enjoy! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Need help? Check COMPLETE-GUIDE.md for detailed instructions!

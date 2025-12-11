@@ -1,0 +1,21 @@
+import { Providers } from '@/components/Providers'
+import './globals.css'
+
+export const metadata = {
+  title: 'Healthcare DApp',
+  description: 'Decentralized Healthcare Registry',
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  )
+}
